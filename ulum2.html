@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulum woodshop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 50%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .product-card:hover .product-image::before {
+            left: 100%;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .product-btn:hover {
+            transform: scale(1.05);
+        }
+        /* Contact */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+            <h2>Koleksi Produk Ulum Woodshop</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div><img src="ulum/dipan.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>Dipan 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/bupet.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>bupet</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/bupet 2.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>bupet 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/bupet 3.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>bupet 3</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/bupet 4.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>bupet 4</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi santai 2.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi santai.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi tamu 1.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi tamu 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi tamu 2.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi tamu 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi tamu 3.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi tamu 3</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi tamu 4.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi tamu 4</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari baju 1.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari baju 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari baju 2.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari baju 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari baju 3.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari baju 3</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari baju 4.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari baju 4</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari pameran 2.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari pameran 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari pameran 3.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari pameran 3</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/lemari pameran.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>lemari pameran 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/meja makan 1.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>meja makan 1</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/meja makan.JPG" width="100%"></div>
+                    <div class="product-info">
+                        <h3>meja makan 2</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/kursi tamu 7.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>kursi tamu 7</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/tolet kayu minimalis.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>tolet minimalis</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/tolet 1.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>Tolet</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div><img src="ulum/meja belajar.jpg" width="100%"></div>
+                    <div class="product-info">
+                        <h3>meja belajar</h3>
+                        <div class="product-price">Mulai Dari Rp 1.000.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <h3>support by</h3>
+                <a href="https:\\instagram.com"><i class="fab fa-instagram"></i></a>
+                <a href="https:\\facebook.com"><i class="fab fa-facebook"></i></a>
+                <a href="https:\\whatsapp.com"><i class="fab fa-whatsapp"></i></a>
+                <a href="https:\\tiktok.com"><i class="fab fa-tiktok"></i></a>
+                <a href="https:\\youtube.com"><i class="fab fa-youtube"></i></a>
+                <a href="https:\\x.com"><i class="fab fa-x"></i></a>
+                <a href="https:\\discord.com"><i class="fab fa-discord"></i></a>
+            </div>
+            <p>&copy; 2026 copyrigth. Dibuat dengan <i class="fas fa-heart" style="color: #ff6b6b;"></i> oleh Mas_Ulum.</p>
+        </div>
+    </footer>
+    
+</body>
+
+</html>

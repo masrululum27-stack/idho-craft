@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idho Craft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    width: 100%;
+    max-width: 350px;  /* Batasi lebar */
+    margin: 0 auto;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    height: 250px;
+    width: 100%;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.product-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+    z-index: 2;
+}
+
+.product-card:hover .product-image::before {
+    left: 100%;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .product-image {
+        height: 200px;
+    }
+    
+    .product-card {
+        max-width: 100%;
+        margin: 10px;
+    }
+}
+/* LIGHTBOX MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90%;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    cursor: zoom-in;
+}
+
+.modal-content:hover {
+    cursor: zoom-out;
+    transform: translate(-50%, -50%) scale(1.02);
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+.close:hover {
+    color: #ff4444;
+}
+
+.nav-arrows {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.nav-arrows button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 30px;
+    padding: 15px 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: all;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+}
+
+.nav-arrows button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        max-height: 80%;
+    }
+}
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Contact */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo"><img src="idho/file.jpg" width="50px">IDHO CRAFT</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Idho Craft</a></li>
+                <li><a href="Ulum_woodshop.html">Ulum Woodshop</a></li>
+            </ul>
+            <div class="hamburger">
+                <span> </span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Kerajinan Tangan Cantik</h1>
+            <p>Seni yang dibuat dengan cinta dan keahlian tangan. Setiap karya adalah cerita yang unik.</p>
+            <a href="#products" class="cta-button">Lihat Koleksi</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Tentang Kami</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Kami adalah pengrajin tangan yang berdedikasi menciptakan karya seni unik dari bahan-bahan alami. Setiap produk dibuat dengan penuh cinta dan perhatian terhadap detail.</p>
+                    <p>Dengan pengalaman lebih dari 10 tahun, kami menggabungkan tradisi lokal dengan sentuhan modern untuk menghasilkan kerajinan tangan berkualitas tinggi.</p>
+                </div>
+                <div class="about-image"><img src="idho/banner.jpg"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Koleksi Produk</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang 1.jpg" alt="Buket Uang" data-full="idho/buket uang 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang</h3>
+                        <p>Uang 20 lembar</p>
+                        <div class="product-price">Jasa 55k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang+bunga hias (2).jpg" alt="Uang + Bunga" data-full="idho/buket uang+bunga hias (2).jpg"></div>
+                    <div class="product-info">
+                        <h3>Uang + Bunga</h3>
+                        <p>Uang 10 lembar + bunga hias</p>
+                        <div class="product-price">Jasa 35k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang 6.jpg" alt="Bunga Dahlia" data-full="idho/buket uang 6.jpg"></div>
+                    <div class="product-info">
+                        <h3>Bunga Dahlia</h3>
+                        <div class="product-price">Jasa 65k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang 4.jpg" alt="Buket Uang" data-full="idho/buket uang 4.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang</h3>
+                        <p>Uang 10 lembar</p>
+                        <div class="product-price">Jasa 30k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga+uang+rokok.jpg" alt="Buket Uang dan Rokok" data-full="idho/bunga+uang+rokok.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang dan Rokok</h3>
+                        <p>Uang 10 lembar Tidak termasuk rokok</p>
+                        <div class="product-price">Jasa 100k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang+foto.jpg" alt="Buket Uang dan Foto" data-full="idho/buket uang+foto.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang dan Foto</h3>
+                        <p>Uang 10 lembar Termasuk cetak foto</p>
+                        <div class="product-price">Jasa 100k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang5.jpg" alt="Buket Uang 5" data-full="idho/buket uang5.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang 5</h3>
+                        <p>Uang 50 lembar</p>
+                        <div class="product-price">Jasa 175k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang 3.jpg" alt="Buket Uang 3" data-full="idho/buket uang 3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang 3</h3>
+                        <p>Uang 20 lembar + bunga</p>
+                        <div class="product-price">Jasa 70k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+boneka2.jpg" alt="Buket Uang + boneka" data-full="idho/uang+boneka2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang + boneka</h3>
+                        <p>Uang 10 lembar + boneka</p>
+                        <div class="product-price">Jasa 175k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang 2.jpg" alt="Buket Uang 2" data-full="idho/buket uang 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang 2</h3>
+                        <p>Uang 10 lembar + topper wisuda</p>
+                        <div class="product-price">Jasa 32k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket uang+bunga hias.jpg" alt="Buket Uang 2" data-full="idho/buket uang+bunga hias.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Uang + Bunga</h3>
+                        <p>Uang 5 lembar + bunga hias</p>
+                        <div class="product-price">Jasa 25k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+bunga 2.jpg" alt="Buket Bunga Uang 2" data-full="idho/uang+bunga 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga uang 2</h3>
+                        <p>Uang 20 lembar</p>
+                        <div class="product-price">Jasa 80k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+boneka 1.jpg" alt="Boneka Bunga Uang 2" data-full="idho/uang+boneka 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Boneka Bunga uang 2</h3>
+                        <p>Uang 20 lembar + boneka + bunga</p>
+                        <div class="product-price">Jasa 100k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+bunga3.jpg" alt="Buket Bunga Uang 3" data-full="idho/uang+bunga3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga uang 3</h3>
+                        <p>Uang 20 lembar</p>
+                        <div class="product-price">Jasa 70k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga 2.jpg" alt="Buket Bunga Uang 4" data-full="idho/bunga 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga uang 4</h3>
+                        <p>Uang 22 lembar + bunga</p>
+                        <div class="product-price">Jasa 75k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/boneka wisuda 3.jpg" alt="Buket Boneka Wisuda 3" data-full="idho/boneka wisuda 3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Boneka Wisuda 3</h3>
+                        <p>boneka</p>
+                        <div class="product-price">Jasa 45k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/boneka wisuda 2.jpg" alt="Buket Boneka Wisuda 2" data-full="idho/boneka wisuda 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Boneka Wisuda 2</h3>
+                        <p>boneka</p>
+                        <div class="product-price">Jasa 75k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/boneka+snack.jpg" alt="Buket Boneka Wisuda 3" data-full="idho/boneka+snack.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Boneka + Snack</h3>
+                        <p>boneka + snack</p>
+                        <div class="product-price">Jasa 90k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+bunga.jpg" alt="Buket Bunga Premium" data-full="idho/uang+bunga.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga Premium</h3>
+                        <p>uang 10 lembar + bunga premium</p>
+                        <div class="product-price">Jasa 150k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/boneka wisuda 1.jpg" alt="Buket Boneka Wisuda 1" data-full="idho/boneka wisuda 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Boneka Wisuda 1</h3>
+                        <p>boneka</p>
+                        <div class="product-price">Jasa 95k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket snack 1.jpg" alt="Buket Snack 1" data-full="idho/buket snack 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Snack 1</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 70k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket snack+bunga 1.jpg" alt="Buket Snack" data-full="idho/buket snack+bunga 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Snack</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 50k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket snack 4.jpg" alt="Buket Snack 4" data-full="idho/buket snack 4.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Snack 4</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 60k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket kopi 1.jpg" alt="Buket Kopi" data-full="idho/buket kopi 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Kopi</h3>
+                        <p>aneka kopi</p>
+                        <div class="product-price">Jasa 65k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket snack 3.jpg" alt="Buket Snack 3" data-full="idho/buket snack 3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Snack 3</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 70k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/buket snack 2.jpg" alt="Buket Snack 2" data-full="idho/buket snack 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Snack 2</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 25k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/uang+bunga4.jpg" alt="Bunga Uang + Mahkota" data-full="idho/uang+bunga4.jpg"></div>
+                    <div class="product-info">
+                        <h3>Bunga Uang + Mahkota</h3>
+                        <p>bunga satin 12 tangkai + uang 21 lembar + mahkota</p>
+                        <div class="product-price">Jasa 245k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga 3.jpg" alt="Buket Bunga + Mahkota" data-full="idho/bunga 3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga + Mahkota</h3>
+                        <p>12 tangkai bunga + mahkota</p>
+                        <div class="product-price">Jasa 130k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga 4.jpg" alt="Buket Bunga Kriwil" data-full="idho/bunga 4.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga Kriwil</h3>
+                        <p>7 tangkai bunga</p>
+                        <div class="product-price">Jasa 80k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga5.jpg" alt="Buket Bunga 5" data-full="idho/bunga5.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 5</h3>
+                        <p>18 tangkai + mahkota</p>
+                        <div class="product-price">Jasa 180k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga+mahkota.jpg" alt="Buket Bunga 9" data-full="idho/bunga+mahkota.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 9</h3>
+                        <p>14 tangkai + mahkota</p>
+                        <div class="product-price">Jasa 150k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga6.jpg" alt="Buket Bunga 6" data-full="idho/bunga6.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 6</h3>
+                        <p>18 tangkai</p>
+                        <div class="product-price">Jasa 245k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga7.jpg" alt="Buket Bunga 7" data-full="idho/bunga7.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 7</h3>
+                        <p>Bunga</p>
+                        <div class="product-price">Jasa 50k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga8.jpg" alt="Buket Bunga 8" data-full="idho/bunga8.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 8</h3>
+                        <p>bunga</p>
+                        <div class="product-price">Jasa 75k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga+mahkota2.jpg" alt="Buket Bunga 10" data-full="idho/bunga+mahkota2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 10</h3>
+                        <p>bunga + mahkota</p>
+                        <div class="product-price">Jasa 85k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/bunga+mahkota3.jpg" alt="Buket Bunga 11" data-full="idho/bunga+mahkota3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Buket Bunga 11</h3>
+                        <p>15 tangkai bunga + mahkota</p>
+                        <div class="product-price">Jasa 150k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/seserahan2.jpg" alt="Paket Seserahan 2" data-full="idho/seserahan2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Paket Seserahan 2</h3>
+                        <div class="product-price">Jasa 250k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/seserahan3.jpg" alt="Paket Seserahan 3" data-full="idho/seserahan3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Paket Seserahan 3</h3>
+                        <div class="product-price">Jasa 200k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/seserahan4.jpg" alt="Paket Seserahan 4" data-full="idho/seserahan4.jpg"></div>
+                    <div class="product-info">
+                        <h3>Paket Seserahan 4</h3>
+                        <div class="product-price">Jasa 250k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/seserahan5.jpg" alt="Paket Seserahan 5" data-full="idho/seserahan5.jpg"></div>
+                    <div class="product-info">
+                        <h3>Paket Seserahan 5</h3>
+                        <div class="product-price">Jasa 295k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/seserahan1.jpg" alt="Paket Seserahan 1" data-full="idho/seserahan1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Paket Seserahan 1</h3>
+                        <div class="product-price">Jasa 295k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/snack tower 1.jpg" alt="Snack Tower 1" data-full="idho/snack tower 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Snack Tower 1</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 115k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/snack tower 2.jpg" alt="Snack Tower 2" data-full="idho/snack tower 2.jpg"></div>
+                    <div class="product-info">
+                        <h3>Snack Tower 2</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 70k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/snack tower 3.jpg" alt="Snack Tower 3" data-full="idho/snack tower 3.jpg"></div>
+                    <div class="product-info">
+                        <h3>Snack Tower 3</h3>
+                        <p>aneka jajan</p>
+                        <div class="product-price">Jasa 95k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="idho/pot bunga 1.jpg" alt="Pot Bunga" data-full="idho/pot bunga 1.jpg"></div>
+                    <div class="product-info">
+                        <h3>Pot Bunga</h3>
+                        <p>beraneka bentuk lucu dan imut</p>
+                        <div class="product-price">Jasa 25k</div>
+                        <button class="product-btn">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+            <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
+    <div class="nav-arrows">
+        <button id="prevBtn">&#10094;</button>
+        <button id="nextBtn">&#10095;</button>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Produk dibuat</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Jangkauan</h3>
+                    <p>Se-Indonesia</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Design</h3>
+                    <p>Indah dan Menarik</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Request</h3>
+                    <p>Sesuai selera</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Hubungi Kami</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Lokasi</h3>
+                    <p>Desa Dhompo, Kec. Kraton, Kab. Pasuruan<br>Jawa Timur, Indonesia</p>
+                    
+                    <h3 style="margin-top: 2rem;"><i class="fab fa-whatsapp"></i>Whatsapp</h3>
+                    <a href="https://wa.me/6281332308789" style="text-decoration: none; color: black;">+62 813 3230 8789</a>
+                    
+                    <h3 style="margin-top: 2rem;"><i class="fab fa-facebook"></i>Facebook</h3>
+                    <a href="https://www.facebook.com/share/1FcG797i3f/" style="text-decoration: none; color: black;">Syifa Hasanah</a>
+
+                    <h3 style="margin-top: 2rem;"><i class="fab fa-tiktok"></i>Tik Tok</h3>
+                    <a href="https://www.tiktok.com/@idho_craft?_r=1&_t=ZS-96GQXIxeAxV" style="text-decoration: none; color: black;">idho_craft</a>
+
+                    <h3 style="margin-top: 2rem;"><i class="fab fa-instagram"></i>Instagram</h3>
+                    <a href="https://www.instagram.com/mauidho_idhocraft?igsh=MWx3eXo1YWpoN2Z3dw==" style="text-decoration: none; color: black;">@mauidho_idhocraft</a>
+
+                    <h3 style="margin-top: 2rem;"><i class="fas fa-envelope"></i> Email</h3>
+                    <p>rafkahramadhan123@gmail.com</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+    <div class="form-group">
+        <input type="text" name="name" id="name" placeholder="Nama Lengkap" required>
+    </div>
+    <div class="form-group">
+        <input type="text" name="alamat" id="alamat" placeholder="Alamat" required>
+    </div>
+    <div class="form-group">
+        <!-- ✅ FIX: id="phone" lowercase -->
+        <input type="tel" inputmode="numeric" name="phone" id="phone" placeholder="Nomor Whatsapp" required>
+    </div>
+    <div class="form-group">
+        <textarea rows="5" name="message" id="message" placeholder="Tulis pesanan Anda di sini..." required></textarea>
+    </div>
+    <button type="submit" class="product-btn">Kirim Via WhatsApp</button>
+</form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <h3>support by</h3>
+                <a href="https:\\instagram.com"><i class="fab fa-instagram"></i></a>
+                <a href="https:\\facebook.com"><i class="fab fa-facebook"></i></a>
+                <a href="https:\\whatsapp.com"><i class="fab fa-whatsapp"></i></a>
+                <a href="https:\\tiktok.com"><i class="fab fa-tiktok"></i></a>
+                <a href="https:\\youtube.com"><i class="fab fa-youtube"></i></a>
+                <a href="https:\\x.com"><i class="fab fa-x"></i></a>
+                <a href="https:\\discord.com"><i class="fab fa-discord"></i></a>
+            </div>
+            <p>&copy; 2026 copyrigth. Dibuat dengan <i class="fas fa-heart" style="color: #ff6b6b;"></i> oleh Mas_Ulum.</p>
+        </div>
+    </footer>
+
+    <script>
+(function() {
+    'use strict';
+    
+    // Wait DOM fully loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 DOM Ready - Initializing all features...');
+        
+        // 1. MOBILE MENU ✅
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+        
+        // 2. SMOOTH SCROLLING ✅
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                if (navLinks) navLinks.classList.remove('active');
+            });
+        });
+        
+        // 3. PRODUCT BUTTONS - Auto fill ✅
+        document.querySelectorAll('.product-btn:not([type="submit"])').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.dataset.product || this.textContent.trim();
+                const autoMessage = `Halo, saya tertarik dengan produk:\n\n📦 **${productName}**\n\nMohon informasi:\n• Harga\n• Stok\n• Pemesanan\n• Pengiriman\n\nTerima kasih! 😊`;
+                
+                const form = document.querySelector('.contact-form');
+                const messageField = document.querySelector('#message');
+                const nameField = document.querySelector('#name');
+                
+                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (messageField) messageField.value = autoMessage;
+                if (nameField) setTimeout(() => nameField.focus(), 500);
+            });
+        });
+        
+        // 4. LIGHTBOX MODAL ✅
+        initLightbox();
+        
+        // 5. WHATSAPP FORM - SINGLE EVENT ✅
+        initWhatsAppForm();
+    });
+    
+    // LIGHTBOX FUNCTIONS
+    function initLightbox() {
+        const productImages = document.querySelectorAll('.product-image img[data-full]');
+        let currentImageIndex = 0;
+        let modalOpen = false;
+        
+        productImages.forEach((img, index) => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', () => {
+                currentImageIndex = index;
+                openModal(img.dataset.full || img.src);
+            });
+        });
+        
+        const modal = document.getElementById('imageModal');
+        if (!modal) return;
+        
+        const modalImg = document.getElementById('modalImage');
+        const closeBtn = document.querySelector('.close');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // Event handlers
+        if (closeBtn) closeBtn.onclick = closeModal;
+        if (prevBtn) prevBtn.onclick = () => changeImage(-1);
+        if (nextBtn) nextBtn.onclick = () => changeImage(1);
+        
+        // Close modal
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            modalOpen = false;
+        }
+        
+        function openModal(src) {
+            modal.style.display = 'block';
+            if (modalImg) modalImg.src = src;
+            document.body.style.overflow = 'hidden';
+            modalOpen = true;
+        }
+        
+        function changeImage(dir) {
+            currentImageIndex = (currentImageIndex + dir + productImages.length) % productImages.length;
+            openModal(productImages[currentImageIndex].dataset.full || productImages[currentImageIndex].src);
+        }
+        
+        // Global events - FIXED conflict
+        document.addEventListener('click', (e) => {
+            if (modalOpen && e.target === modal) closeModal();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (modalOpen) {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+    }
+    
+    // WHATSAPP FORM - SINGLE & FIXED
+    function initWhatsAppForm() {
+        const form = document.querySelector('.contact-form');
+        if (!form) {
+            console.error('❌ Contact form not found!');
+            return;
+        }
+        
+        // REMOVE old listeners first
+        form.removeEventListener('submit', handleWhatsAppSubmit);
+        form.addEventListener('submit', handleWhatsAppSubmit);
+    }
+    
+    function handleWhatsAppSubmit(e) {
+        e.preventDefault();
+        console.log('📲 WhatsApp submit!');
+        
+        const name = document.querySelector('#name')?.value?.trim() || '';
+        const alamat = document.querySelector('#alamat')?.value?.trim() || '';
+        const phone = document.querySelector('#phone')?.value?.trim() || '';
+        const message = document.querySelector('#message')?.value?.trim() || '';
+        
+        if (!name || !phone || !message) {
+            alert('⚠️ Lengkapi Nama, Whatsapp, Pesan!');
+            return;
+        }
+        
+        const waNumber = '6281332308789';
+        const waMessage = `Halo Admin! Saya Tertarik dengan Produk Anda! 👋 
+
+👤 *${name}*
+${alamat ? `📍 *${alamat}*` : ''}
+📱 *${phone}*
+
+💬 *${message}*
+
+---
+*Website Order* | ${new Date().toLocaleString('id-ID')}`;
+        
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+        console.log('🔗 WA URL:', url);
+        
+        // Open with fallback
+        const opened = window.open(url, '_blank');
+        if (!opened) {
+            if (confirm('Popup blocked! Open WhatsApp?')) {
+                window.location.href = url;
+            }
+        } else {
+            showSuccess(this);
+        }
+    }
+    
+    function showSuccess(form) {
+        const btn = form.querySelector('button[type="submit"]');
+        if (!btn) return;
+        
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ WhatsApp Opened!';
+        btn.disabled = true;
+        btn.style.background = '#28a745';
+        
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.disabled = false;
+            btn.style.background = '';
+            form.reset();
+        }, 2500);
+    }
+    
+})();
+</script>
+</body>
+</html>
